@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssistanceSession } from './AssistanceSession.js';
+import type { Isco5312ConceptNode } from './Isco5312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MaterialKit {
+export namespace Isco5312CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPrepared'
-    | 'itemCount'
-    | 'kitCategory'
-    | 'kitLabel'
-    | 'preparedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<AssistanceSession>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5312ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace MaterialKit {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace MaterialKit {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrepared'
+     *   display name: 'MappingRelation'
      */
-    readonly isPrepared: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KitCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kitCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KitLabel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly kitLabel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreparedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly preparedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace MaterialKit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MaterialKit, MaterialKit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5312CrosswalkEdge, Isco5312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialKit.Props = keyof MaterialKit.Props,
-  > = $Osdk.Instance<MaterialKit, OPTIONS, K>;
+    K extends keyof Isco5312CrosswalkEdge.Props = keyof Isco5312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MaterialKit.Props = keyof MaterialKit.Props,
+    K extends keyof Isco5312CrosswalkEdge.Props = keyof Isco5312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MaterialKit extends $ObjectTypeDefinition {
+export interface Isco5312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MaterialKit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MaterialKit.ObjectSet;
-    props: MaterialKit.Props;
-    linksType: MaterialKit.Links;
-    strictProps: MaterialKit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MaterialKit';
-    description: 'A curated set of physical materials and equipment prepared by the robot for a specific classroom station or activity.';
-    displayName: 'Material Kit';
+    objectSet: Isco5312CrosswalkEdge.ObjectSet;
+    props: Isco5312CrosswalkEdge.Props;
+    linksType: Isco5312CrosswalkEdge.Links;
+    strictProps: Isco5312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5312 concepts to external registries.';
+    displayName: 'ISCO-5312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface MaterialKit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<AssistanceSession, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface MaterialKit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface MaterialKit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrepared'
+       *   display name: 'MappingRelation'
        */
-      isPrepared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemCount'
+       *   display name: 'OntologyVerificationState'
        */
-      itemCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KitCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      kitCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KitLabel'
+       *   display name: 'TargetConceptCode'
        */
-      kitLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreparedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      preparedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface MaterialKit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MaterialKit';
+    rid: 'ri.Isco5312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MaterialKit = {
+export const Isco5312CrosswalkEdge = {
   type: 'object',
-  apiName: 'MaterialKit',
+  apiName: 'Isco5312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MaterialKit',
+    rid: 'ri.Isco5312CrosswalkEdge',
   },
-} satisfies MaterialKit & { internalDoNotUseMetadata: { rid: string } } as MaterialKit;
+} satisfies Isco5312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5312CrosswalkEdge;

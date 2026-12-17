@@ -1,23 +1,16 @@
-export {
-  approveHighRiskAction,
-  closeAssistanceSession,
-  logSafetyEvent,
-  openAssistanceSession,
-  prepareMaterialKit,
-  setupStationMaterials,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AssistanceSession,
-  ClassroomStation,
-  GovernorPolicy,
-  MaterialKit,
-  PracticeProfile,
-  SafetyRecord,
+  RepositoryAnchor,
+  Isco5312ConceptNode,
+  Isco5312CrosswalkEdge,
+  Isco5312Receipt,
+  Isco5312SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
